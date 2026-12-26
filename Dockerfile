@@ -1,5 +1,5 @@
 # ---- Stage 1: build the native Luraph deobfuscator CLI ----
-FROM rust:1.82-bookworm AS native-build
+FROM rust:1-bookworm AS native-build
 WORKDIR /app
 COPY src/native ./src/native
 COPY src/resources ./src/resources
@@ -7,7 +7,7 @@ WORKDIR /app/src/native
 RUN cargo build --release
 
 # ---- Stage 2: build the Discord bot ----
-FROM rust:1.82-bookworm AS bot-build
+FROM rust:1-bookworm AS bot-build
 WORKDIR /app
 COPY src/bot ./src/bot
 WORKDIR /app/src/bot
