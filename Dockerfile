@@ -24,6 +24,12 @@ WORKDIR /app
 # Patched Luau binaries already checked into the repo (linux-x64 build)
 COPY src/bin ./src/bin
 
+# Luau harness + runtime data files (e.g. unicode_data.luau) the CLI
+# loads from disk at runtime via DEOB_ROOT — these are NOT compiled
+# into the binary, so they must be copied in separately
+COPY src/runtime ./src/runtime
+COPY src/resources ./src/resources
+
 # Native CLI binary, placed exactly where the bot expects to find it
 # (check src/native/Cargo.toml's [package] name if your binary isn't
 # actually called "luraph-deob")
