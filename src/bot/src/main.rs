@@ -3,6 +3,7 @@
 
 mod config;
 mod discord;
+mod health;
 mod job;
 mod scrub;
 mod view;
@@ -53,6 +54,11 @@ async fn run() -> Result<()> {
     let setup = Config::load(first, true)?;
     let token = setup.config.token.clone();
     let bot = Arc::new(Bot::new(setup, Rest::new(&token)?));
+
+    // Health check server for Render + UptimeRobot: answers GET /health
+    // on $PORT so the free instance stays awake and Render can see the
+    // deploy came up healthy.
+    tokio::spawn(health::spawn_health_server());
 
     let intents = Intents::GUILD_MESSAGES | Intents::DIRECT_MESSAGES | Intents::MESSAGE_CONTENT;
     let mut shard = Shard::new(ShardId::ONE, token, intents);
