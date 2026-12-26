@@ -399,8 +399,16 @@ async fn deobfuscate(
         .arg("-o")
         .arg(&output)
         .arg("--json")
+        // Raised from the CLI's own 90s default: a free-tier CPU is much
+        // slower than a normal dev machine, so a single Luau run needs
+        // more wall-clock time before it's considered stuck.
+        .arg("--timeout")
+        .arg("240")
         .current_dir(folder.path())
         .env("NO_COLOR", "1")
+        // Caps the whole lift (all attempts combined); keep it comfortably
+        // under bot.toml's own `timeout` (the bot's outer patience).
+        .env("DEOB_CANDIDATE_TIMEOUT_MS", "540000")
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::piped())
